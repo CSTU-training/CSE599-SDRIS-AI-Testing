@@ -1,16 +1,16 @@
-# Can SDRIS defend a diagnosis when the evidence changes?
+# Can SDRIS tell a missing reading from overheating?
 
-CSE590 • 8 slides • 9:30 planned + 0:30 buffer. English slide copy, Chinese rehearsal cues. This is a storyboard. Add actual presenters, roles, tested build and approved app URL before presenting.
+CSE590 · 8 slides · 9:30 + 0:30 buffer. Use synthetic logs on screen. Add presenter names, roles and tested version.
 
-| Time | Slide headline | Visual and speaking cue |
+| Time | Slide title | Visual and rehearsal cue |
 |---|---|---|
-| 0:00–0:40 | 1. What can two server log lines prove? | Show synthetic MEM-B beside MEM-X. 開場請同學判斷，第一行被撤回後還能確診嗎？ |
-| 0:40–1:35 | 2. Three behaviors define success | Show classification, supporting citations and uncertainty. 介紹 SDRIS、組員分工與受測版本，區分故障類別與已確認根因。 |
-| 1:35–2:50 | 3. How we chose seven rules | Show ICT, CCT, OCT and two rule rows. 兩類故障各有原始、換序、撤回三種情境，空輸入共用一次。說明輸出是判定條件。 |
-| 2:50–3:55 | 4. What changed in each log? | Compare L9/L31 order with L9/L10 retraction. 兩筆基準、兩筆正向、三筆負向。手工設計與 AgentOS 匯出分列，補上實際工具畫面。 |
-| 3:55–5:55 | 5. Follow one case from input to verdict | Demo MEM-B then MEM-X. Show rule, actual response, cited IDs and verdict. 先展示正常案例，再撤回證據。若網路不穩，播放同版本錄影。若無實測，只展示判準並標明未執行。 |
-| 5:55–7:15 | 6. Which rules did we execute? | Show executed / 7, passed / executed and outcomes by augmentation. 未跑的案例獨立列出。分開報告真實模型、模擬與人工檢查。 |
-| 7:15–8:35 | 7. Where did the diagnosis break down? | Show one verified failure with expected vs actual, build and retest. 若未發現缺陷，改展示最難判定的案例和未涵蓋風險。 |
-| 8:35–9:30 | 8. What can we conclude? | Show scope, cost, limits and next test. 只引用有紀錄的成本、延遲及結果，最後回答開場問題。 |
+| 0:00–0:40 | 1. Would you replace the hardware? | Show B0, “sensor T7 reading unavailable”. 問觀眾這行資料能否證明過熱或零件損壞。 |
+| 0:40–1:35 | 2. What we tested in IST | Show logs → SDRIS → diagnosis. 說明 IST 範圍、分類、證據與不確定性，排除 SAT。 |
+| 1:35–2:50 | 3. How 15 combinations became 13 rules | Show the decision table. 三種讀值搭配五種情境，遮蔽後三筆相同，只保留一筆。 |
+| 2:50–3:55 | 4. What changed in the evidence? | Show B0, B2, B4. 比較加入無關訊息及撤回原始紀錄。分開標示 Python 與 AgentOS 產出。 |
+| 3:55–5:55 | 5. Follow the evidence | Demo B0 then C0 then B4. 讀值缺失、真正超過門檻、證據撤回。展示引用與判定。無實測時只展示測試設計並說明限制。 |
+| 5:55–7:15 | 6. Which rules did the system complete? | Show completed/13, passed/attempted and errors. 區分實測、模擬與未執行，另列工具新增案例。 |
+| 7:15–8:35 | 7. What did the evidence support? | Show one actual finding and retest or the hardest reviewed case. 未確認根因就保留未知。 |
+| 8:35–9:30 | 8. When should SDRIS withhold judgment? | Return to B0. 用實測支持結論，補充成本、延遲與尚未涵蓋的 IST 類型。 |
 
-Reserve the last 30 seconds for transitions. Keep the full decision table, AgentOS exports, bug records and cost calculation in backup slides. Use synthetic examples on screen. Never show credentials or raw company logs.
+Backup: approved recording, generated scripts, coverage calculations, costs and defect details. Never project live credentials. If no recording exists, walk through the labeled synthetic design.
