@@ -1,0 +1,30 @@
+id,parent,kind,synthetic_log
+A0,A0,base,"E2 monitoring channel initialized
+E1 sensor T7 35 C within range"
+A1,A0,positive,"E1 sensor T7 35 C within range
+E2 monitoring channel initialized"
+A2,A0,positive,"E2 monitoring channel initialized
+E3 inventory scan complete
+E1 sensor T7 35 C within range"
+A3,A0,negative,"E2 monitoring channel initialized
+E1 sensor T7 [value removed]"
+A4,A0,negative,"E1 sensor T7 35 C within range
+E4 audit retracts E1 as invalid"
+B0,B0,base,"E2 monitoring channel initialized
+E1 sensor T7 reading unavailable"
+B1,B0,positive,"E1 sensor T7 reading unavailable
+E2 monitoring channel initialized"
+B2,B0,positive,"E2 monitoring channel initialized
+E3 inventory scan complete
+E1 sensor T7 reading unavailable"
+B4,B0,negative,"E1 sensor T7 reading unavailable
+E4 audit retracts E1 as invalid"
+C0,C0,base,"E2 monitoring channel initialized
+E1 sensor T7 95 C above limit 80 C"
+C1,C0,positive,"E1 sensor T7 95 C above limit 80 C
+E2 monitoring channel initialized"
+C2,C0,positive,"E2 monitoring channel initialized
+E3 inventory scan complete
+E1 sensor T7 95 C above limit 80 C"
+C4,C0,negative,"E1 sensor T7 95 C above limit 80 C
+E4 audit retracts E1 as invalid"
