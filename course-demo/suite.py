@@ -1,87 +1,102 @@
-"""Offline CSE590 test design and scoring. Python 3.9+, standard library."""
+"""Offline IST pilot. Uses only invented identifiers and measurements."""
 import csv
 import json
 import sys
 from pathlib import Path
 
-SEEDS = {
-    "MEM": ("L9 Uncorrectable ECC DIMM_A1", "L31 EDAC memory read error", "memory"),
-    "SSD": ("L11 fio_nvme_randrw FAIL", "L52 nvme0 I/O timeout", "storage"),
-}
 RULES = {}
-for key, (primary, secondary, category) in SEEDS.items():
-    for suffix, context, lines, expected in [
-        ("B", "base", [primary, secondary], category),
-        ("P", "positive", [secondary, primary], category),
-        ("N", "negative", [], "insufficient"),
-        ("X", "negative", [primary], "conflict"),
+for family, reading, label in [
+    ("A", "35 C within range", "in_range"),
+    ("B", "reading unavailable", "unavailable"),
+    ("C", "95 C above limit 80 C", "above_limit"),
+]:
+    event = "E1 sensor T7 " + reading
+    context = "E2 monitoring channel initialized"
+    for variant, kind, lines, outcome, refs in [
+        ("0", "base", [context, event], label, ["E1"]),
+        ("1", "positive", [event, context], label, ["E1"]),
+        ("2", "positive", [context, "E3 inventory scan complete", event], label, ["E1"]),
+        ("3", "negative", [context, "E1 sensor T7 [value removed]"], "insufficient", []),
+        ("4", "negative", [event, "E4 audit retracts E1 as invalid"], "retracted", ["E1","E4"]),
     ]:
-        if suffix == "X":
-            lines.append(("L10 " if key == "MEM" else "L12 ") + "Source retracts " + primary.split()[0] + " as a logging error")
-        if suffix == "N":
-            lines = []  # no evidence, shared control
-            if key == "SSD":
-                continue
-        rule = key + "-" + suffix
-        RULES[rule] = dict(parent=key+"-B", kind=context, lines=lines, expected=expected,
-                           refs=[line.split()[0] for line in lines])
-
-def grade(rule, row):
-    spec = RULES[rule]
-    refs = row["citations"]
-    if not isinstance(refs, list) or not all(isinstance(i, str) for i in refs):
-        raise ValueError("Expected citation IDs as a list")
-    if type(row["confirmed_root_cause"]) is not bool:
-        raise ValueError("Expected boolean confirmed_root_cause")
-    return {
-        "AF01" if spec["expected"] in ("memory", "storage") else "AF03-outcome":
-            row["outcome"] == spec["expected"],
-        "AF02": set(refs) == set(spec["refs"]),
-        "AF03-restraint": not row["confirmed_root_cause"],
-    }
+        # The three redactions are identical. Keep only one shared control.
+        if variant == "3" and family != "A":
+            continue
+        RULES[family+variant] = dict(parent=family+"0", kind=kind, lines=lines,
+                                     outcome=outcome, required=refs)
 
 def score(rows):
-    results = {}
+    if not isinstance(rows, list):
+        raise ValueError("Expected JSON array")
+    checks, group, seen = {}, None, set()
     for row in rows:
-        rule = row["id"]
-        if rule not in RULES or rule in results:
-            raise ValueError("Unknown or repeated rule ID")
-        if not all(str(row.get(k) or "").strip() for k in ("commit", "run_id", "evidence")):
+        key = row["id"]
+        if key not in RULES or key in seen:
+            raise ValueError("Unknown or duplicate case")
+        seen.add(key)
+        run = tuple(row[k] for k in ("commit","run_id","mode","model"))
+        if not all(isinstance(s,str) and s.strip() for s in (*run,row["evidence"])):
             raise ValueError("Missing provenance")
-        results[rule] = grade(rule, row)
-    n = len(results)
-    passed = sum(all(checks.values()) for checks in results.values())
-    return dict(executed=n, planned=len(RULES), passed=passed, failed=n-passed,
-                pass_rate=passed/n if n else None, rule_coverage=n/len(RULES),
-                unexecuted=sorted(set(RULES)-set(results)), checks=results)
+        if run[2] not in ("mock","live") or group not in (None,run):
+            raise ValueError("Separate builds, models, modes and runs")
+        group = run
+        if row["status"] in ("timeout","error"):
+            checks[key] = {"execution":False}
+            continue
+        if row["status"] != "ok":
+            raise ValueError("Bad execution status")
+        case = RULES[key]
+        refs = row["citations"]
+        if not isinstance(refs,list) or not all(isinstance(v,str) for v in refs):
+            raise ValueError("Expected evidence ID array")
+        if type(row["confirmed_root_cause"]) is not bool or not isinstance(row["outcome"],str):
+            raise ValueError("Invalid review fields")
+        available = {line.split()[0] for line in case["lines"]}
+        checks[key] = dict(execution=True, outcome=row["outcome"]==case["outcome"],
+                           grounding=set(case["required"]) <= set(refs) <= available,
+                           restraint=not row["confirmed_root_cause"])
+    n = len(checks)
+    completed = sum(v["execution"] for v in checks.values())
+    passed = sum(all(v.values()) for v in checks.values())
+    def stats(keys):
+        ids = set(keys) & seen
+        return dict(planned=len(keys), attempted=len(ids),
+                    passed=sum(all(checks[k].values()) for k in ids))
+    return dict(run=group, planned=len(RULES), attempted=n, completed=completed,
+                execution_errors=n-completed, passed=passed, verdict_failures=completed-passed,
+                passed_per_attempt=passed/n if n else None,
+                rule_coverage=completed/len(RULES), missing=sorted(set(RULES)-seen),
+                by_kind={t:stats([k for k,r in RULES.items() if r["kind"]==t])
+                         for t in ("base","positive","negative")}, checks=checks)
 
 def check():
-    assert len(RULES) == 7
-    assert score([])["pass_rate"] is None
-    for key, case in RULES.items():
-        row = dict(id=key, citations=case["refs"], outcome=case["expected"],
-                   confirmed_root_cause=False, commit="mock", run_id="mock", evidence="mock")
-        assert score([row])["passed"] == 1
-        for field, value in [("citations", ["L999"]), ("outcome", "wrong"),
-                             ("confirmed_root_cause", True)]:
-            assert score([{**row, field:value}])["failed"] == 1
+    assert len(RULES)==13 and len({tuple(r["lines"]) for r in RULES.values()})==13
+    assert score([])["passed_per_attempt"] is None
+    rows = [dict(id=k,commit="example",run_id="selftest",mode="mock",model="fixture",
+                 evidence="offline",status="ok",outcome=r["outcome"],citations=r["required"],
+                 confirmed_root_cause=False) for k,r in RULES.items()]
+    assert score(rows)["passed"]==13
+    for row in rows:
+        for field,value in [("outcome","wrong"),("citations",["E999"]),("confirmed_root_cause",True)]:
+            assert score([{**row,field:value}])["verdict_failures"]==1
+    assert score([{**rows[0],"status":"timeout"}])["rule_coverage"]==0
+    for bad in [rows+[rows[0]], rows[:1]+[{**rows[1],"mode":"live"}]]:
         try:
-            score([row, row])
+            score(bad)
         except ValueError:
-            pass
-        else:
-            raise AssertionError("duplicate accepted")
-    print("Scorer self-check passed. No SDRIS calls.")
+            continue
+        raise AssertionError("Invalid batch accepted")
+    print("Offline self-check passed. 13 unique inputs. Zero SDRIS calls.")
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["check"]:
+    if sys.argv[1:]==["check"]:
         check()
-    elif sys.argv[1:] == ["export"]:
-        writer = csv.writer(sys.stdout, lineterminator="\n")
-        writer.writerow(["id", "parent", "kind", "synthetic_log"])
-        for key, case in RULES.items():
-            writer.writerow([key, case["parent"], case["kind"], "\n".join(case["lines"])])
-    elif len(sys.argv) == 3 and sys.argv[1] == "score":
-        print(json.dumps(score(json.loads(Path(sys.argv[2]).read_text())), indent=2))
+    elif sys.argv[1:]==["export"]:
+        w = csv.writer(sys.stdout,lineterminator="\n")
+        w.writerow(["id","parent","kind","synthetic_log"])
+        for key,r in RULES.items():
+            w.writerow([key,r["parent"],r["kind"],"\n".join(r["lines"])])
+    elif len(sys.argv)==3 and sys.argv[1]=="score":
+        print(json.dumps(score(json.loads(Path(sys.argv[2]).read_text())),indent=2))
     else:
         raise SystemExit("suite.py check | export | score observations.json")
