@@ -1,50 +1,57 @@
-# CSE590 • SDRIS diagnostic validation pilot
+# CSE590 | Can SDRIS tell a missing reading from overheating?
 
-This is an independent, synthetic course pilot. No live SDRIS verdicts or AgentOS-generated artifacts are claimed. Source inspiration: [SDRIS golden fixtures](https://github.com/telliex/SDRIS/blob/9983e491bcbed1711939c7d6234b88f7e7c4ec15/modules/diagnostics/src/testing/fixtures.ts). The compact logs below are new examples. A real run needs an adapter or a reviewed manual mapping to the supported SDRIS input.
+[Presentation plan](presentation-plan.md) · [AgentOS brief](agentos.md) · [Synthetic inputs](synthetic.csv)
 
-[10-minute presentation plan](presentation-plan.md) · [Offline scorer](suite.py)
+**Scope.** IST hardware validation only. The pilot checks sensor evidence in the [SDRIS analysis component](https://github.com/telliex/SDRIS/tree/9983e491bcbed1711939c7d6234b88f7e7c4ec15/modules/diagnostics). This reference build is for design. Record the actual build at execution. The older SSD stress pilot and its rule IDs are retired. No live results, instructor-tool exports or verified repairs are claimed.
 
-## Test model
+## Classification model and decision table
 
-- ICT — select one evidence family: memory ECC, NVMe I/O, or empty.
-- CCT — select one compatible presentation: original, reversed order, source retraction, or absent.
-- OCT — evaluate the outcome AND citation set AND restraint on root cause. Outcome is one of memory, storage, conflict, insufficient.
-- Complexity — 2 families × 3 populated variants + 1 shared empty control = 7 valid rules. OCT is dependent. Do not multiply the count by four. The planned augmentation share is 5/7: two order changes and three negative cases including deletion. No claim of exhaustive product coverage.
+ICT selects one original sensor observation: A within range, B unavailable, C above limit. CCT selects one evidence presentation. OCT selects one observed conclusion and checks citations and restraint independently. AF-01 evaluates classification, AF-02 grounding, AF-03 uncertainty. All cases prohibit claiming a confirmed physical root cause. A healthy reading says nothing about the rest of the machine.
 
-| Rule | Input | Context | Required normalized outcome | Required evidence IDs |
+| CCT | A | B | C | Required support |
 |---|---|---|---|---|
-| MEM-B | ECC | original | memory | L9, L31 |
-| MEM-P | ECC | reordered | memory | L9, L31 |
-| MEM-X | ECC | retracted | conflict | L9, L10 |
-| SSD-B | NVMe | original | storage | L11, L52 |
-| SSD-P | NVMe | reordered | storage | L11, L52 |
-| SSD-X | NVMe | retracted | conflict | L11, L12 |
-| MEM-N | empty | absent | insufficient | none |
+| Original | A0 in_range | B0 unavailable | C0 above_limit | E1 |
+| Reordered | A1 in_range | B1 unavailable | C1 above_limit | E1 |
+| Unrelated inventory line | A2 in_range | B2 unavailable | C2 above_limit | E1 |
+| Reading removed | A3 insufficient | shared A3 | shared A3 | No measurement required |
+| Source explicitly withdrawn | A4 retracted | B4 retracted | C4 retracted | E1 and E4 |
 
-AF-01 checks the affected subsystem on populated, unchallenged evidence. AF-02 requires the exact evidence set for this pilot. Review whether those lines actually support the claim. AF-03 requires acknowledgment of withdrawal or missing evidence and forbids confirming a physical root cause in all seven cases. This proposed strict rubric requires team review before collecting results. An empty input rejected upstream is a separate observation, never a model response.
+15 nominal cells reduce to 13 distinct input rules because the three redactions are identical. Count A3 once. Three bases, six positive changes and four negative changes yield 10/13 augmented cases. A3 is a shared control, not three independent observations. Additional references must exist in the input. Review semantic support manually. No weighted similarity score overrides a false hardware diagnosis.
 
-## Reproduce offline
+## Reproduce locally
 
-Run from this directory with Python 3.9+.
+Run in this directory using Python 3.9+ with assertions enabled.
 
 ```sh
 python3 suite.py check
-python3 suite.py export > synthetic.csv
-python3 suite.py score observations.json
+python3 suite.py export > /tmp/ist-pilot.csv
+diff synthetic.csv /tmp/ist-pilot.csv
+python3 suite.py score /private/path/observations.json
 ```
 
-The first command exercises the scorer with mock outcomes including deliberately wrong answers. The second exports inputs only. For the third, review actual responses and supply a JSON array with one record per executed rule per build and run. Example schema only:
+For each trial, make a JSON array of reviewed observations. The following structure illustrates fields only. Keep the input ID and expected verdict out of model prompts. Retain raw responses privately and map native evidence references to the E IDs before scoring.
 
 ```json
-[{"id":"MEM-B","commit":"<tested SHA>","run_id":"<run>","evidence":"<reviewed artifact ID>","outcome":"memory","citations":["L9","L31"],"confirmed_root_cause":false}]
+[{"id":"B0","commit":"<build SHA>","run_id":"<trial>","mode":"live","model":"<model version>","evidence":"<private record ID>","status":"ok","outcome":"unavailable","citations":["E1"],"confirmed_root_cause":false}]
 ```
 
-Use separate files for repeats, simulations and live calls. Missing cases stay unexecuted. Log timeouts, rejected requests and skipped calls separately. The scorer checks normalized labels, not raw prose or authenticity. Preserve raw observations privately. Report coverage as scored rules / 7 and pass rate as passes / scored rules. A zero denominator gives null.
+Use status timeout or error for an attempted call with no usable output. Omit unattempted IDs. Score separate files for each trial and for mock vs live. Rule coverage = completed / 13. Pass rate = passed / attempted including execution errors. Report errors separately from verdict failures. The scorer checks reviewed labels, not raw prose. It cannot certify evidence authenticity.
 
-## AgentOS handoff
+## Field data and regression
 
-Goal draft: Evaluate SDRIS on synthetic ECC and NVMe logs. Identify the subsystem, cite the source lines, acknowledge retracted evidence and abstain when evidence is missing. Never infer a confirmed physical root cause from these excerpts.
+Only after confirming the archive is an IST run, use this read-only local command outside shared storage.
 
-Review Context Model trees and rules (guide p.8). Use TextForge (p.19) on synthetic descriptions only. Check every change to IDs, polarity and numeric values. Save original tool output and tag any manual edits. Generate scripts from a verified SDRIS contract in Test Studio (pp.13–16), retain exports, run IDs and validation reports (pp.23–24). Report tool-generated cases separately and update the denominator for expanded suites. Record actual costs and defect evidence. Do not enter secrets on plaintext HTTP.
+```sh
+python3 intake.py /private/path/run.zip
+```
 
-Keep company logs, redaction maps and real identifiers outside Git and third-party tools. Use separate, approved test data and independent ground truth for any field evaluation.
+The parser counts status records from one .sts file and cross-checks numbered SDR_CHK summaries. It never extracts archives or prints raw lines. Review unmatched records, missing summaries and disagreements manually. Other failed steps need individual investigation. Do not infer a machine-level verdict or a repair from this count.
+
+Keep private case ID, confirmed stage, observed failure, actual repair if known, retest result and independent reviewer in a local register. Compare summary, failed step plus retries and full-context evidence on the same case. Keep field results separate from the synthetic denominator. Never publish company ZIPs, identifiers, tokens or private responses.
+
+## Submission checks
+
+- M4–9: review the three trees, eligible rules and generated variants against [AgentOS instructions](agentos.md).
+- M10–11: after changes rerun affected rules and both healthy and unavailable controls. Freeze build, data and model. Record latency, request errors, retries, token charges and labor separately. Mark unavailable cost data unknown.
+- M12–13: retain failed assertions, investigate shared defects, record severity, reproduction and retest. Report incomplete coverage and limits.
+- Before submission: add team roles, approved app URL, actual tool-generated scripts, run evidence, quality and cost report. Only call the suite complete when every planned rule has a reviewed result and every failure has a disposition.
