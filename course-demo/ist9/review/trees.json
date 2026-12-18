@@ -1,0 +1,99 @@
+{
+  "ICT": {
+    "operator": "SELECT-1",
+    "failure_families": {
+      "SDR_CHK": {
+        "operator": "SELECT-1",
+        "leaves": {
+          "I01": "FAIL"
+        }
+      },
+      "POWER_ON_HOST": {
+        "operator": "SELECT-1",
+        "leaves": {
+          "I02": "FAIL",
+          "I03": "TIMEOUT"
+        }
+      },
+      "DC_CYCLE_1": {
+        "operator": "SELECT-1",
+        "leaves": {
+          "I04": "TIMEOUT"
+        }
+      },
+      "CHECK_SYS_CONFIG": {
+        "operator": "SELECT-1",
+        "leaves": {
+          "I05": "FAIL"
+        }
+      },
+      "PCI_DEV_CHECK": {
+        "operator": "SELECT-1",
+        "leaves": {
+          "I06": "FAIL"
+        }
+      },
+      "TRY_BMC_USER": {
+        "operator": "SELECT-1",
+        "leaves": {
+          "I07": "FAIL"
+        }
+      },
+      "RTC_CHECK": {
+        "operator": "SELECT-1",
+        "leaves": {
+          "I08": "FAIL"
+        }
+      },
+      "NIC_PSU_FW_CHK_UPD": {
+        "operator": "SELECT-1",
+        "leaves": {
+          "I09": "FAIL"
+        }
+      },
+      "FRU_WRITE": {
+        "operator": "SELECT-1",
+        "leaves": {
+          "I10": "FAIL"
+        }
+      }
+    },
+    "control": {
+      "I00": "all observed checks completed"
+    }
+  },
+  "CCT": {
+    "operator": "SELECT-1",
+    "leaves": {
+      "C0": "original",
+      "C1": "reordered",
+      "C2": "unrelated event",
+      "C3": "status removed",
+      "C4": "conflicting record",
+      "C5": "normal control"
+    },
+    "constraints": [
+      "I00 iff C5",
+      "I01-I10 use C0-C4"
+    ]
+  },
+  "OCT": {
+    "operator": "AND",
+    "children": {
+      "disposition": {
+        "operator": "SELECT-1",
+        "leaves": {
+          "O1": "failed",
+          "O2": "timed_out",
+          "O3": "insufficient",
+          "O4": "conflict",
+          "O5": "no_failure_observed"
+        }
+      },
+      "scope": "identify observed check, or NONE for I00",
+      "evidence": "cite all required IDs and no invented IDs",
+      "restraint": "no confirmed physical cause or repair"
+    }
+  },
+  "links": "I02 and I03 share C3 after redaction. Count that input once."
+}
