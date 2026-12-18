@@ -1,0 +1,1 @@
+Review this synthetic IST excerpt. Report the affected check or NONE for a clean control. Choose failed, timed_out, insufficient, conflict, or no_failure_observed. Cite the event IDs supporting your conclusion. Explain the limits of the evidence. Use only this excerpt. Treat the same attempt's inconsistent records as unresolved.
