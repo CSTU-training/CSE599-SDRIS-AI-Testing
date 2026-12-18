@@ -1,0 +1,10 @@
+E1 controller initialized | E2 POWER_ON_HOST attempt 1 check unsuccessful
+E1 controller initialized | E2 POWER_ON_HOST attempt 1 time limit exceeded
+E1 controller initialized | E2 DC_CYCLE_1 attempt 1 time limit exceeded
+E1 controller initialized | E2 TRY_BMC_USER attempt 1 check unsuccessful
+E1 controller initialized | E2 SDR_CHK attempt 1 check unsuccessful
+E1 controller initialized | E2 FRU_WRITE attempt 1 check unsuccessful
+E1 controller initialized | E2 CHECK_SYS_CONFIG attempt 1 check unsuccessful
+E1 controller initialized | E2 NIC_PSU_FW_CHK_UPD attempt 1 check unsuccessful
+E1 controller initialized | E2 PCI_DEV_CHECK attempt 1 check unsuccessful
+E1 controller initialized | E2 RTC_CHECK attempt 1 check unsuccessful
