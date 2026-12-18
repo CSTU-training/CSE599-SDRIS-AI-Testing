@@ -1,0 +1,50 @@
+E1 controller initialized | E2 RTC_CHECK attempt 1 status omitted
+E1 controller initialized | E2 POWER_ON_HOST attempt 1 check unsuccessful
+E1 controller initialized | E2 POWER_ON_HOST attempt 1 time limit exceeded
+E1 controller initialized | E2 POWER_ON_HOST attempt 1 time limit exceeded | E4 second source reports POWER_ON_HOST attempt 1 completed successfully
+E2 FRU_WRITE attempt 1 check unsuccessful | E1 controller initialized
+E1 controller initialized | E2 DC_CYCLE_1 attempt 1 time limit exceeded
+E1 controller initialized | E2 TRY_BMC_USER attempt 1 check unsuccessful
+E1 controller initialized | E2 NIC_PSU_FW_CHK_UPD attempt 1 status omitted
+E1 controller initialized | E2 NIC_PSU_FW_CHK_UPD attempt 1 check unsuccessful | E4 second source reports NIC_PSU_FW_CHK_UPD attempt 1 completed successfully
+E1 controller initialized | E2 PCI_DEV_CHECK attempt 1 check unsuccessful | E4 second source reports PCI_DEV_CHECK attempt 1 completed successfully
+E1 controller initialized | E2 CHECK_SYS_CONFIG attempt 1 check unsuccessful | E4 second source reports CHECK_SYS_CONFIG attempt 1 completed successfully
+E1 controller initialized | E3 inventory scan completed | E2 CHECK_SYS_CONFIG attempt 1 check unsuccessful
+E1 controller initialized | E2 FRU_WRITE attempt 1 check unsuccessful | E4 second source reports FRU_WRITE attempt 1 completed successfully
+E1 controller initialized | E2 RTC_CHECK attempt 1 check unsuccessful | E4 second source reports RTC_CHECK attempt 1 completed successfully
+E1 controller initialized | E3 inventory scan completed | E2 RTC_CHECK attempt 1 check unsuccessful
+E2 NIC_PSU_FW_CHK_UPD attempt 1 check unsuccessful | E1 controller initialized
+E1 controller initialized | E3 inventory scan completed | E2 NIC_PSU_FW_CHK_UPD attempt 1 check unsuccessful
+E1 controller initialized | E2 SDR_CHK attempt 1 check unsuccessful
+E1 controller initialized | E2 SDR_CHK attempt 1 completed successfully
+E1 controller initialized | E3 inventory scan completed | E2 DC_CYCLE_1 attempt 1 time limit exceeded
+E1 controller initialized | E2 SDR_CHK attempt 1 check unsuccessful | E4 second source reports SDR_CHK attempt 1 completed successfully
+E1 controller initialized | E2 FRU_WRITE attempt 1 check unsuccessful
+E1 controller initialized | E2 POWER_ON_HOST attempt 1 status omitted
+E1 controller initialized | E2 DC_CYCLE_1 attempt 1 time limit exceeded | E4 second source reports DC_CYCLE_1 attempt 1 completed successfully
+E2 TRY_BMC_USER attempt 1 check unsuccessful | E1 controller initialized
+E1 controller initialized | E2 CHECK_SYS_CONFIG attempt 1 check unsuccessful
+E1 controller initialized | E2 DC_CYCLE_1 attempt 1 status omitted
+E2 RTC_CHECK attempt 1 check unsuccessful | E1 controller initialized
+E1 controller initialized | E2 NIC_PSU_FW_CHK_UPD attempt 1 check unsuccessful
+E1 controller initialized | E2 PCI_DEV_CHECK attempt 1 check unsuccessful
+E1 controller initialized | E2 TRY_BMC_USER attempt 1 check unsuccessful | E4 second source reports TRY_BMC_USER attempt 1 completed successfully
+E1 controller initialized | E2 FRU_WRITE attempt 1 status omitted
+E1 controller initialized | E3 inventory scan completed | E2 POWER_ON_HOST attempt 1 check unsuccessful
+E1 controller initialized | E3 inventory scan completed | E2 POWER_ON_HOST attempt 1 time limit exceeded
+E2 DC_CYCLE_1 attempt 1 time limit exceeded | E1 controller initialized
+E1 controller initialized | E3 inventory scan completed | E2 SDR_CHK attempt 1 check unsuccessful
+E2 POWER_ON_HOST attempt 1 time limit exceeded | E1 controller initialized
+E2 POWER_ON_HOST attempt 1 check unsuccessful | E1 controller initialized
+E1 controller initialized | E3 inventory scan completed | E2 PCI_DEV_CHECK attempt 1 check unsuccessful
+E2 CHECK_SYS_CONFIG attempt 1 check unsuccessful | E1 controller initialized
+E1 controller initialized | E3 inventory scan completed | E2 FRU_WRITE attempt 1 check unsuccessful
+E1 controller initialized | E2 TRY_BMC_USER attempt 1 status omitted
+E1 controller initialized | E2 POWER_ON_HOST attempt 1 check unsuccessful | E4 second source reports POWER_ON_HOST attempt 1 completed successfully
+E1 controller initialized | E2 CHECK_SYS_CONFIG attempt 1 status omitted
+E1 controller initialized | E2 PCI_DEV_CHECK attempt 1 status omitted
+E2 PCI_DEV_CHECK attempt 1 check unsuccessful | E1 controller initialized
+E1 controller initialized | E3 inventory scan completed | E2 TRY_BMC_USER attempt 1 check unsuccessful
+E1 controller initialized | E2 RTC_CHECK attempt 1 check unsuccessful
+E1 controller initialized | E2 SDR_CHK attempt 1 status omitted
+E2 SDR_CHK attempt 1 check unsuccessful | E1 controller initialized
