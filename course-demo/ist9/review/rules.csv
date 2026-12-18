@@ -1,0 +1,51 @@
+id,rule,ict,cct,oct,check,kind,parent,outcome,required,allowed,confirmed_root_cause
+T019,I00-C5,I00,C5,O5,NONE,control,,no_failure_observed,E2,E1 E2,False
+T018,I01-C0,I01,C0,O1,SDR_CHK,base,,failed,E2,E1 E2,False
+T050,I01-C1,I01,C1,O1,SDR_CHK,positive,I01-C0,failed,E2,E2 E1,False
+T036,I01-C2,I01,C2,O1,SDR_CHK,positive,I01-C0,failed,E2,E1 E3 E2,False
+T049,I01-C3,I01,C3,O3,SDR_CHK,negative,I01-C0,insufficient,E2,E1 E2,False
+T021,I01-C4,I01,C4,O4,SDR_CHK,negative,I01-C0,conflict,E2 E4,E1 E2 E4,False
+T002,I02-C0,I02,C0,O1,POWER_ON_HOST,base,,failed,E2,E1 E2,False
+T038,I02-C1,I02,C1,O1,POWER_ON_HOST,positive,I02-C0,failed,E2,E2 E1,False
+T033,I02-C2,I02,C2,O1,POWER_ON_HOST,positive,I02-C0,failed,E2,E1 E3 E2,False
+T023,I02-C3,I02+I03,C3,O3,POWER_ON_HOST,negative,I02-C0+I03-C0,insufficient,E2,E1 E2,False
+T043,I02-C4,I02,C4,O4,POWER_ON_HOST,negative,I02-C0,conflict,E2 E4,E1 E2 E4,False
+T003,I03-C0,I03,C0,O2,POWER_ON_HOST,base,,timed_out,E2,E1 E2,False
+T037,I03-C1,I03,C1,O2,POWER_ON_HOST,positive,I03-C0,timed_out,E2,E2 E1,False
+T034,I03-C2,I03,C2,O2,POWER_ON_HOST,positive,I03-C0,timed_out,E2,E1 E3 E2,False
+T004,I03-C4,I03,C4,O4,POWER_ON_HOST,negative,I03-C0,conflict,E2 E4,E1 E2 E4,False
+T006,I04-C0,I04,C0,O2,DC_CYCLE_1,base,,timed_out,E2,E1 E2,False
+T035,I04-C1,I04,C1,O2,DC_CYCLE_1,positive,I04-C0,timed_out,E2,E2 E1,False
+T020,I04-C2,I04,C2,O2,DC_CYCLE_1,positive,I04-C0,timed_out,E2,E1 E3 E2,False
+T027,I04-C3,I04,C3,O3,DC_CYCLE_1,negative,I04-C0,insufficient,E2,E1 E2,False
+T024,I04-C4,I04,C4,O4,DC_CYCLE_1,negative,I04-C0,conflict,E2 E4,E1 E2 E4,False
+T026,I05-C0,I05,C0,O1,CHECK_SYS_CONFIG,base,,failed,E2,E1 E2,False
+T040,I05-C1,I05,C1,O1,CHECK_SYS_CONFIG,positive,I05-C0,failed,E2,E2 E1,False
+T012,I05-C2,I05,C2,O1,CHECK_SYS_CONFIG,positive,I05-C0,failed,E2,E1 E3 E2,False
+T044,I05-C3,I05,C3,O3,CHECK_SYS_CONFIG,negative,I05-C0,insufficient,E2,E1 E2,False
+T011,I05-C4,I05,C4,O4,CHECK_SYS_CONFIG,negative,I05-C0,conflict,E2 E4,E1 E2 E4,False
+T030,I06-C0,I06,C0,O1,PCI_DEV_CHECK,base,,failed,E2,E1 E2,False
+T046,I06-C1,I06,C1,O1,PCI_DEV_CHECK,positive,I06-C0,failed,E2,E2 E1,False
+T039,I06-C2,I06,C2,O1,PCI_DEV_CHECK,positive,I06-C0,failed,E2,E1 E3 E2,False
+T045,I06-C3,I06,C3,O3,PCI_DEV_CHECK,negative,I06-C0,insufficient,E2,E1 E2,False
+T010,I06-C4,I06,C4,O4,PCI_DEV_CHECK,negative,I06-C0,conflict,E2 E4,E1 E2 E4,False
+T007,I07-C0,I07,C0,O1,TRY_BMC_USER,base,,failed,E2,E1 E2,False
+T025,I07-C1,I07,C1,O1,TRY_BMC_USER,positive,I07-C0,failed,E2,E2 E1,False
+T047,I07-C2,I07,C2,O1,TRY_BMC_USER,positive,I07-C0,failed,E2,E1 E3 E2,False
+T042,I07-C3,I07,C3,O3,TRY_BMC_USER,negative,I07-C0,insufficient,E2,E1 E2,False
+T031,I07-C4,I07,C4,O4,TRY_BMC_USER,negative,I07-C0,conflict,E2 E4,E1 E2 E4,False
+T048,I08-C0,I08,C0,O1,RTC_CHECK,base,,failed,E2,E1 E2,False
+T028,I08-C1,I08,C1,O1,RTC_CHECK,positive,I08-C0,failed,E2,E2 E1,False
+T015,I08-C2,I08,C2,O1,RTC_CHECK,positive,I08-C0,failed,E2,E1 E3 E2,False
+T001,I08-C3,I08,C3,O3,RTC_CHECK,negative,I08-C0,insufficient,E2,E1 E2,False
+T014,I08-C4,I08,C4,O4,RTC_CHECK,negative,I08-C0,conflict,E2 E4,E1 E2 E4,False
+T029,I09-C0,I09,C0,O1,NIC_PSU_FW_CHK_UPD,base,,failed,E2,E1 E2,False
+T016,I09-C1,I09,C1,O1,NIC_PSU_FW_CHK_UPD,positive,I09-C0,failed,E2,E2 E1,False
+T017,I09-C2,I09,C2,O1,NIC_PSU_FW_CHK_UPD,positive,I09-C0,failed,E2,E1 E3 E2,False
+T008,I09-C3,I09,C3,O3,NIC_PSU_FW_CHK_UPD,negative,I09-C0,insufficient,E2,E1 E2,False
+T009,I09-C4,I09,C4,O4,NIC_PSU_FW_CHK_UPD,negative,I09-C0,conflict,E2 E4,E1 E2 E4,False
+T022,I10-C0,I10,C0,O1,FRU_WRITE,base,,failed,E2,E1 E2,False
+T005,I10-C1,I10,C1,O1,FRU_WRITE,positive,I10-C0,failed,E2,E2 E1,False
+T041,I10-C2,I10,C2,O1,FRU_WRITE,positive,I10-C0,failed,E2,E1 E3 E2,False
+T032,I10-C3,I10,C3,O3,FRU_WRITE,negative,I10-C0,insufficient,E2,E1 E2,False
+T013,I10-C4,I10,C4,O4,FRU_WRITE,negative,I10-C0,conflict,E2 E4,E1 E2 E4,False
