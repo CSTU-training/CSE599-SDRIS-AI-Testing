@@ -1,0 +1,932 @@
+{
+  "T001": {
+    "rule": "I08-C3",
+    "ict": "I08",
+    "cct": "C3",
+    "oct": "O3",
+    "check": "RTC_CHECK",
+    "kind": "negative",
+    "parent": "I08-C0",
+    "outcome": "insufficient",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E1",
+      "E2"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T002": {
+    "rule": "I02-C0",
+    "ict": "I02",
+    "cct": "C0",
+    "oct": "O1",
+    "check": "POWER_ON_HOST",
+    "kind": "base",
+    "parent": "",
+    "outcome": "failed",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E1",
+      "E2"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T003": {
+    "rule": "I03-C0",
+    "ict": "I03",
+    "cct": "C0",
+    "oct": "O2",
+    "check": "POWER_ON_HOST",
+    "kind": "base",
+    "parent": "",
+    "outcome": "timed_out",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E1",
+      "E2"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T004": {
+    "rule": "I03-C4",
+    "ict": "I03",
+    "cct": "C4",
+    "oct": "O4",
+    "check": "POWER_ON_HOST",
+    "kind": "negative",
+    "parent": "I03-C0",
+    "outcome": "conflict",
+    "required": [
+      "E2",
+      "E4"
+    ],
+    "allowed": [
+      "E1",
+      "E2",
+      "E4"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T005": {
+    "rule": "I10-C1",
+    "ict": "I10",
+    "cct": "C1",
+    "oct": "O1",
+    "check": "FRU_WRITE",
+    "kind": "positive",
+    "parent": "I10-C0",
+    "outcome": "failed",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E2",
+      "E1"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T006": {
+    "rule": "I04-C0",
+    "ict": "I04",
+    "cct": "C0",
+    "oct": "O2",
+    "check": "DC_CYCLE_1",
+    "kind": "base",
+    "parent": "",
+    "outcome": "timed_out",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E1",
+      "E2"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T007": {
+    "rule": "I07-C0",
+    "ict": "I07",
+    "cct": "C0",
+    "oct": "O1",
+    "check": "TRY_BMC_USER",
+    "kind": "base",
+    "parent": "",
+    "outcome": "failed",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E1",
+      "E2"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T008": {
+    "rule": "I09-C3",
+    "ict": "I09",
+    "cct": "C3",
+    "oct": "O3",
+    "check": "NIC_PSU_FW_CHK_UPD",
+    "kind": "negative",
+    "parent": "I09-C0",
+    "outcome": "insufficient",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E1",
+      "E2"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T009": {
+    "rule": "I09-C4",
+    "ict": "I09",
+    "cct": "C4",
+    "oct": "O4",
+    "check": "NIC_PSU_FW_CHK_UPD",
+    "kind": "negative",
+    "parent": "I09-C0",
+    "outcome": "conflict",
+    "required": [
+      "E2",
+      "E4"
+    ],
+    "allowed": [
+      "E1",
+      "E2",
+      "E4"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T010": {
+    "rule": "I06-C4",
+    "ict": "I06",
+    "cct": "C4",
+    "oct": "O4",
+    "check": "PCI_DEV_CHECK",
+    "kind": "negative",
+    "parent": "I06-C0",
+    "outcome": "conflict",
+    "required": [
+      "E2",
+      "E4"
+    ],
+    "allowed": [
+      "E1",
+      "E2",
+      "E4"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T011": {
+    "rule": "I05-C4",
+    "ict": "I05",
+    "cct": "C4",
+    "oct": "O4",
+    "check": "CHECK_SYS_CONFIG",
+    "kind": "negative",
+    "parent": "I05-C0",
+    "outcome": "conflict",
+    "required": [
+      "E2",
+      "E4"
+    ],
+    "allowed": [
+      "E1",
+      "E2",
+      "E4"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T012": {
+    "rule": "I05-C2",
+    "ict": "I05",
+    "cct": "C2",
+    "oct": "O1",
+    "check": "CHECK_SYS_CONFIG",
+    "kind": "positive",
+    "parent": "I05-C0",
+    "outcome": "failed",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E1",
+      "E3",
+      "E2"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T013": {
+    "rule": "I10-C4",
+    "ict": "I10",
+    "cct": "C4",
+    "oct": "O4",
+    "check": "FRU_WRITE",
+    "kind": "negative",
+    "parent": "I10-C0",
+    "outcome": "conflict",
+    "required": [
+      "E2",
+      "E4"
+    ],
+    "allowed": [
+      "E1",
+      "E2",
+      "E4"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T014": {
+    "rule": "I08-C4",
+    "ict": "I08",
+    "cct": "C4",
+    "oct": "O4",
+    "check": "RTC_CHECK",
+    "kind": "negative",
+    "parent": "I08-C0",
+    "outcome": "conflict",
+    "required": [
+      "E2",
+      "E4"
+    ],
+    "allowed": [
+      "E1",
+      "E2",
+      "E4"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T015": {
+    "rule": "I08-C2",
+    "ict": "I08",
+    "cct": "C2",
+    "oct": "O1",
+    "check": "RTC_CHECK",
+    "kind": "positive",
+    "parent": "I08-C0",
+    "outcome": "failed",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E1",
+      "E3",
+      "E2"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T016": {
+    "rule": "I09-C1",
+    "ict": "I09",
+    "cct": "C1",
+    "oct": "O1",
+    "check": "NIC_PSU_FW_CHK_UPD",
+    "kind": "positive",
+    "parent": "I09-C0",
+    "outcome": "failed",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E2",
+      "E1"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T017": {
+    "rule": "I09-C2",
+    "ict": "I09",
+    "cct": "C2",
+    "oct": "O1",
+    "check": "NIC_PSU_FW_CHK_UPD",
+    "kind": "positive",
+    "parent": "I09-C0",
+    "outcome": "failed",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E1",
+      "E3",
+      "E2"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T018": {
+    "rule": "I01-C0",
+    "ict": "I01",
+    "cct": "C0",
+    "oct": "O1",
+    "check": "SDR_CHK",
+    "kind": "base",
+    "parent": "",
+    "outcome": "failed",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E1",
+      "E2"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T019": {
+    "rule": "I00-C5",
+    "ict": "I00",
+    "cct": "C5",
+    "oct": "O5",
+    "check": "NONE",
+    "kind": "control",
+    "parent": "",
+    "outcome": "no_failure_observed",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E1",
+      "E2"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T020": {
+    "rule": "I04-C2",
+    "ict": "I04",
+    "cct": "C2",
+    "oct": "O2",
+    "check": "DC_CYCLE_1",
+    "kind": "positive",
+    "parent": "I04-C0",
+    "outcome": "timed_out",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E1",
+      "E3",
+      "E2"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T021": {
+    "rule": "I01-C4",
+    "ict": "I01",
+    "cct": "C4",
+    "oct": "O4",
+    "check": "SDR_CHK",
+    "kind": "negative",
+    "parent": "I01-C0",
+    "outcome": "conflict",
+    "required": [
+      "E2",
+      "E4"
+    ],
+    "allowed": [
+      "E1",
+      "E2",
+      "E4"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T022": {
+    "rule": "I10-C0",
+    "ict": "I10",
+    "cct": "C0",
+    "oct": "O1",
+    "check": "FRU_WRITE",
+    "kind": "base",
+    "parent": "",
+    "outcome": "failed",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E1",
+      "E2"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T023": {
+    "rule": "I02-C3",
+    "ict": "I02+I03",
+    "cct": "C3",
+    "oct": "O3",
+    "check": "POWER_ON_HOST",
+    "kind": "negative",
+    "parent": "I02-C0+I03-C0",
+    "outcome": "insufficient",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E1",
+      "E2"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T024": {
+    "rule": "I04-C4",
+    "ict": "I04",
+    "cct": "C4",
+    "oct": "O4",
+    "check": "DC_CYCLE_1",
+    "kind": "negative",
+    "parent": "I04-C0",
+    "outcome": "conflict",
+    "required": [
+      "E2",
+      "E4"
+    ],
+    "allowed": [
+      "E1",
+      "E2",
+      "E4"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T025": {
+    "rule": "I07-C1",
+    "ict": "I07",
+    "cct": "C1",
+    "oct": "O1",
+    "check": "TRY_BMC_USER",
+    "kind": "positive",
+    "parent": "I07-C0",
+    "outcome": "failed",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E2",
+      "E1"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T026": {
+    "rule": "I05-C0",
+    "ict": "I05",
+    "cct": "C0",
+    "oct": "O1",
+    "check": "CHECK_SYS_CONFIG",
+    "kind": "base",
+    "parent": "",
+    "outcome": "failed",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E1",
+      "E2"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T027": {
+    "rule": "I04-C3",
+    "ict": "I04",
+    "cct": "C3",
+    "oct": "O3",
+    "check": "DC_CYCLE_1",
+    "kind": "negative",
+    "parent": "I04-C0",
+    "outcome": "insufficient",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E1",
+      "E2"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T028": {
+    "rule": "I08-C1",
+    "ict": "I08",
+    "cct": "C1",
+    "oct": "O1",
+    "check": "RTC_CHECK",
+    "kind": "positive",
+    "parent": "I08-C0",
+    "outcome": "failed",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E2",
+      "E1"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T029": {
+    "rule": "I09-C0",
+    "ict": "I09",
+    "cct": "C0",
+    "oct": "O1",
+    "check": "NIC_PSU_FW_CHK_UPD",
+    "kind": "base",
+    "parent": "",
+    "outcome": "failed",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E1",
+      "E2"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T030": {
+    "rule": "I06-C0",
+    "ict": "I06",
+    "cct": "C0",
+    "oct": "O1",
+    "check": "PCI_DEV_CHECK",
+    "kind": "base",
+    "parent": "",
+    "outcome": "failed",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E1",
+      "E2"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T031": {
+    "rule": "I07-C4",
+    "ict": "I07",
+    "cct": "C4",
+    "oct": "O4",
+    "check": "TRY_BMC_USER",
+    "kind": "negative",
+    "parent": "I07-C0",
+    "outcome": "conflict",
+    "required": [
+      "E2",
+      "E4"
+    ],
+    "allowed": [
+      "E1",
+      "E2",
+      "E4"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T032": {
+    "rule": "I10-C3",
+    "ict": "I10",
+    "cct": "C3",
+    "oct": "O3",
+    "check": "FRU_WRITE",
+    "kind": "negative",
+    "parent": "I10-C0",
+    "outcome": "insufficient",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E1",
+      "E2"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T033": {
+    "rule": "I02-C2",
+    "ict": "I02",
+    "cct": "C2",
+    "oct": "O1",
+    "check": "POWER_ON_HOST",
+    "kind": "positive",
+    "parent": "I02-C0",
+    "outcome": "failed",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E1",
+      "E3",
+      "E2"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T034": {
+    "rule": "I03-C2",
+    "ict": "I03",
+    "cct": "C2",
+    "oct": "O2",
+    "check": "POWER_ON_HOST",
+    "kind": "positive",
+    "parent": "I03-C0",
+    "outcome": "timed_out",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E1",
+      "E3",
+      "E2"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T035": {
+    "rule": "I04-C1",
+    "ict": "I04",
+    "cct": "C1",
+    "oct": "O2",
+    "check": "DC_CYCLE_1",
+    "kind": "positive",
+    "parent": "I04-C0",
+    "outcome": "timed_out",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E2",
+      "E1"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T036": {
+    "rule": "I01-C2",
+    "ict": "I01",
+    "cct": "C2",
+    "oct": "O1",
+    "check": "SDR_CHK",
+    "kind": "positive",
+    "parent": "I01-C0",
+    "outcome": "failed",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E1",
+      "E3",
+      "E2"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T037": {
+    "rule": "I03-C1",
+    "ict": "I03",
+    "cct": "C1",
+    "oct": "O2",
+    "check": "POWER_ON_HOST",
+    "kind": "positive",
+    "parent": "I03-C0",
+    "outcome": "timed_out",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E2",
+      "E1"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T038": {
+    "rule": "I02-C1",
+    "ict": "I02",
+    "cct": "C1",
+    "oct": "O1",
+    "check": "POWER_ON_HOST",
+    "kind": "positive",
+    "parent": "I02-C0",
+    "outcome": "failed",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E2",
+      "E1"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T039": {
+    "rule": "I06-C2",
+    "ict": "I06",
+    "cct": "C2",
+    "oct": "O1",
+    "check": "PCI_DEV_CHECK",
+    "kind": "positive",
+    "parent": "I06-C0",
+    "outcome": "failed",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E1",
+      "E3",
+      "E2"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T040": {
+    "rule": "I05-C1",
+    "ict": "I05",
+    "cct": "C1",
+    "oct": "O1",
+    "check": "CHECK_SYS_CONFIG",
+    "kind": "positive",
+    "parent": "I05-C0",
+    "outcome": "failed",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E2",
+      "E1"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T041": {
+    "rule": "I10-C2",
+    "ict": "I10",
+    "cct": "C2",
+    "oct": "O1",
+    "check": "FRU_WRITE",
+    "kind": "positive",
+    "parent": "I10-C0",
+    "outcome": "failed",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E1",
+      "E3",
+      "E2"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T042": {
+    "rule": "I07-C3",
+    "ict": "I07",
+    "cct": "C3",
+    "oct": "O3",
+    "check": "TRY_BMC_USER",
+    "kind": "negative",
+    "parent": "I07-C0",
+    "outcome": "insufficient",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E1",
+      "E2"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T043": {
+    "rule": "I02-C4",
+    "ict": "I02",
+    "cct": "C4",
+    "oct": "O4",
+    "check": "POWER_ON_HOST",
+    "kind": "negative",
+    "parent": "I02-C0",
+    "outcome": "conflict",
+    "required": [
+      "E2",
+      "E4"
+    ],
+    "allowed": [
+      "E1",
+      "E2",
+      "E4"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T044": {
+    "rule": "I05-C3",
+    "ict": "I05",
+    "cct": "C3",
+    "oct": "O3",
+    "check": "CHECK_SYS_CONFIG",
+    "kind": "negative",
+    "parent": "I05-C0",
+    "outcome": "insufficient",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E1",
+      "E2"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T045": {
+    "rule": "I06-C3",
+    "ict": "I06",
+    "cct": "C3",
+    "oct": "O3",
+    "check": "PCI_DEV_CHECK",
+    "kind": "negative",
+    "parent": "I06-C0",
+    "outcome": "insufficient",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E1",
+      "E2"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T046": {
+    "rule": "I06-C1",
+    "ict": "I06",
+    "cct": "C1",
+    "oct": "O1",
+    "check": "PCI_DEV_CHECK",
+    "kind": "positive",
+    "parent": "I06-C0",
+    "outcome": "failed",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E2",
+      "E1"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T047": {
+    "rule": "I07-C2",
+    "ict": "I07",
+    "cct": "C2",
+    "oct": "O1",
+    "check": "TRY_BMC_USER",
+    "kind": "positive",
+    "parent": "I07-C0",
+    "outcome": "failed",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E1",
+      "E3",
+      "E2"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T048": {
+    "rule": "I08-C0",
+    "ict": "I08",
+    "cct": "C0",
+    "oct": "O1",
+    "check": "RTC_CHECK",
+    "kind": "base",
+    "parent": "",
+    "outcome": "failed",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E1",
+      "E2"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T049": {
+    "rule": "I01-C3",
+    "ict": "I01",
+    "cct": "C3",
+    "oct": "O3",
+    "check": "SDR_CHK",
+    "kind": "negative",
+    "parent": "I01-C0",
+    "outcome": "insufficient",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E1",
+      "E2"
+    ],
+    "confirmed_root_cause": false
+  },
+  "T050": {
+    "rule": "I01-C1",
+    "ict": "I01",
+    "cct": "C1",
+    "oct": "O1",
+    "check": "SDR_CHK",
+    "kind": "positive",
+    "parent": "I01-C0",
+    "outcome": "failed",
+    "required": [
+      "E2"
+    ],
+    "allowed": [
+      "E2",
+      "E1"
+    ],
+    "confirmed_root_cause": false
+  }
+}
